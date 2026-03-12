@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Query Architect | Search Expansion Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen p-4 md:p-8 custom-scrollbar">
+
+    <div class="max-w-5xl mx-auto">
+        <header class="mb-12 node-enter">
+            <h1 class="text-4xl font-extrabold tracking-tight mb-2">
+                Query<span class="text-blue-500">Architect</span>
+            </h1>
+            <p class="text-slate-400 max-w-2xl">
+                Advanced search expansion tool using Gemini 2.5 to bridge the vocabulary gap and maximize retrieval recall.
+            </p>
+        </header>
+    
+        <section class="glass p-6 rounded-2xl mb-8 node-enter" style="animation-delay: 0.1s">
+            <div class="flex flex-col md:flex-row gap-4">
+                <div class="flex-grow">
+                    <label for="queryInput" class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2 ml-1">Original Query</label>
+                    <input 
+                        type="text" 
+                        id="queryInput" 
+                        placeholder="e.g., How to make RAG faster?" 
+                        class="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-blue-500/50 transition-all text-white placeholder:text-slate-600 mono"
+                    >
+                </div>
+                <div class="flex items-end">
+                    <button id="runBtn" class="h-[50px] px-8 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2 group">
+                        <span id="btnText">OPTIMIZE & EXPAND</span>
+                        <div id="loader" class="hidden animate-spin h-4 w-4 border-2 border-white/30 border-t-white rounded-full"></div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div id="results" class="hidden space-y-8 node-enter" style="animation-delay: 0.2s">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="lg:col-span-1">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400">Expansion Variations</h3>
+                        <span id="latency" class="text-[10px] mono bg-blue-500/10 text-blue-400 px-2 py-1 rounded border border-blue-500/20">0ms</span>
+                    </div>
+                    <div id="variations" class="space-y-3 mono text-sm text-blue-300/80">
+                        </div>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">Retrieved Knowledge Nodes</h3>
+                    <div id="nodes" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+<div id="metrics" class="glass p-5 rounded-2xl mt-6 node-enter">
+    
+    <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">
+        Retrieval Metrics
+    </h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <div class="metric-card">
+            <p class="metric-title">R3 Similarity Improvement</p>
+            <p id="r3Metric" class="metric-value"></p>
+        </div>
+
+        <div class="metric-card">
+            <p class="metric-title">R4 Noise Detection</p>
+            <p id="r4Metric" class="metric-value"></p>
+        </div>
+
+    </div>
+
+</div>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
